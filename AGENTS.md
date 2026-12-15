@@ -10,6 +10,7 @@ see each other's day. It is built for personal use, not for the Play Store.
 ## Stack (decided, do not swap without asking)
 
 - Flutter (stable) and Dart 3, Android first
+- UI library: `package:material_ui` (never `package:flutter/material.dart`)
 - State: `flutter_riverpod`. Routing: `go_router`
 - Backend: Supabase free plan (Auth, Postgres, Storage). No custom server
 - Reminders: `flutter_local_notifications` (scheduled on the phone, no server)
@@ -19,6 +20,7 @@ see each other's day. It is built for personal use, not for the Play Store.
 
 | File | Read it when you |
 | --- | --- |
+| `docs/DECISIONS.md` | want to know where the code differs from the other docs (it wins) |
 | `docs/ROADMAP.md` | need to know what to build next and in what order |
 | `docs/PRODUCT.md` | need scope, screens, data model, naming |
 | `docs/DESIGN.md` | build or change any UI |
@@ -41,12 +43,15 @@ see each other's day. It is built for personal use, not for the Play Store.
    "Avoid" list.
 7. Do not edit `.github/workflows/` or signing config unless the task is about
    release work.
+8. Fonts are downloaded, not committed. Run `bash tool/fetch_fonts.sh` before
+   running or testing locally.
 
 ## Definition of done
 
 A task is done only when all of these are true:
 
-- `dart format .`, `flutter analyze` (zero issues) and `flutter test` pass
+- `flutter analyze` (zero issues) and `flutter test` pass. `dart format` is
+  applied (CI also fixes formatting on pull requests)
 - Behavior was run on a real device or emulator, not only compiled
 - New UI follows `docs/DESIGN.md` and works at 1.3x font scale
 - No new `print`, `TODO`, commented-out code or dead code

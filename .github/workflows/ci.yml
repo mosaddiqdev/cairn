@@ -5,8 +5,11 @@ on:
   push:
     branches: [main]
 
+# Contents write lets the format step commit to pull request branches.
+# Pull requests write lets a failed run post its log as a comment.
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -18,18 +21,53 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-java@v4
         with:
-          distribution: temurin
-          java-version: "17"
+          ref: ${{ github.head_ref || github.ref }}
 
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
 
-      - run: flutter pub get
-      - run: dart format --output=none --set-exit-if-changed .
-      - run: flutter analyze
-      - run: flutter test
+      - name: Fetch fonts
+        run: bash tool/fetch_fonts.sh
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Format (fixed automatically on pull requests)
+        if: github.event_name == 'pull_request'
+        run: |
+          dart format .
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "style: dart format and lockfile"
+            git push
+          fi
+
+      - name: Format check
+        if: github.event_name != 'pull_request'
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze and test
+        shell: bash
+        run: |
+          set -o pipefail
+          { flutter analyze; flutter test; } 2>&1 | tee ci.log
+
+      - name: Post failure log
+        if: failure() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f ci.log ] || echo "No log. A step before analyze failed." > ci.log
+          {
+            echo '### CI failed'
+            echo
+            echo '```'
+            tail -n 150 ci.log
+            echo '```'
+          } > comment.md
+          gh pr comment ${{ github.event.pull_request.number }} --body-file comment.md

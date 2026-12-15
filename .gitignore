@@ -1,0 +1,29 @@
+# Secrets: never commit
+*.jks
+*.keystore
+key.properties
+android/key.properties
+.env
+.env.*
+
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+
+# Android
+android/.gradle/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+
+# OS
+.DS_Store

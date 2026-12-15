@@ -1,0 +1,31 @@
+name: Bootstrap Flutter project (run once)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scaffold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Create the Flutter project
+        run: flutter create --org app.cairn --project-name cairn --platforms android .
+
+      - name: Commit to a branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b scaffold/flutter
+          git add -A
+          git commit -m "chore: scaffold Flutter project"
+          git push origin scaffold/flutter

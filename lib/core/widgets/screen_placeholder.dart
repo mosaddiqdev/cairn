@@ -35,7 +35,9 @@ class ScreenPlaceholder extends StatelessWidget {
             const SizedBox(height: CairnSpace.sm),
             Text(
               message,
-              style: textTheme.bodyMedium?.copyWith(color: CairnColors.textMuted),
+              style: textTheme.bodyMedium?.copyWith(
+                color: CairnColors.textMuted,
+              ),
             ),
           ],
         ),

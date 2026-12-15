@@ -6,6 +6,13 @@ android/key.properties
 .env
 .env.*
 
+# Fonts are downloaded by tool/fetch_fonts.sh
+assets/fonts/*.ttf
+
+# CI scratch files
+ci.log
+comment.md
+
 # Flutter / Dart
 .dart_tool/
 .packages

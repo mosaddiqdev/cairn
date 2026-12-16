@@ -33,8 +33,10 @@ Add to it when a decision changes.
   `CairnType.sans`, which sets the weight axis. Do not build raw `TextStyle`s with
   a `fontWeight` alone.
 - **Navigation.** The bottom bar is custom (`CairnTabBar`), not Material's
-  `NavigationBar`. Tab content moves with `TabPages`, a cross-fade plus a small
-  slide, through `StatefulShellRoute`'s `navigatorContainerBuilder`.
+  `NavigationBar`. Tab content changes with `TabPages`, the Material "fade through"
+  pattern (old tab fades out, new tab fades in and scales from 97 to 100 percent),
+  through `StatefulShellRoute`'s `navigatorContainerBuilder`. No sideways slide:
+  Material advises against it for bottom navigation.
 - **Build config.** `SUPABASE_URL` and `SUPABASE_ANON_KEY` come from
   `--dart-define`. Without them the app shows a "Not configured" screen.
 
@@ -52,13 +54,15 @@ Push a branch named `feat/...`, `fix/...` or `chore/...`. Then CI does the rest:
    `pubspec.yaml`), starts the release workflow.
 
 The release workflow builds the signed APK and publishes a pre-release named
-`v<pubspec version>-alpha.<run number>`. Pushing a `v*` tag by hand still works
-for stable versions.
+`v<pubspec version>-alpha.<run number>`. It retries the build up to 3 times,
+because Maven Central sometimes answers 429 to shared runners. Pushing a `v*` tag
+by hand still works for stable versions.
 
 Exceptions:
 
 - A branch that changes `.github/workflows/` is not merged automatically (GitHub
-  does not let the workflow token do that). Merge that pull request by hand.
+  does not let the workflow token do that). Merge that pull request by hand, for
+  example `gh pr merge NUMBER --squash`.
 - Pushes to `main` are only checked, never changed.
 - Requires the repository setting "Allow GitHub Actions to create and approve
   pull requests" (Settings, Actions, General).

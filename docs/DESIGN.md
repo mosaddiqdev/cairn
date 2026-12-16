@@ -133,8 +133,9 @@ One set: **Phosphor** (`phosphoricons_flutter`).
 
 - Motion answers an action: a tab change, a sheet opening, a task being checked,
   a lane filling.
-- Duration 120 to 180 ms, ease-out cubic (`CairnMotion`). Nothing loops, bounces
-  or pulses.
+- Small things (pressed state, icon swap, the tab stone) take 120 to 180 ms.
+  Changing tab takes 260 ms. All use ease-out (`CairnMotion`). Nothing loops,
+  bounces or pulses.
 - No entrance animations on screen load, no staggered fade-ups, no hover-style
   effects.
 - Zero duration when the system asks to remove animations (`CairnMotion.resolve`).
@@ -149,8 +150,12 @@ The bottom bar is custom (`CairnTabBar`), not Material's `NavigationBar`.
 - The selected tab swaps its icon from Regular to Fill with a quick fade and
   scale, and its label brightens and moves from weight 500 to 600.
 - Pressing a tab scales it to 94 percent. Changing tab gives a light haptic tick.
-- Tab content (`TabPages`) cross-fades with a 4 percent sideways slide toward the
-  side of the new tab. All tabs stay alive, so scroll position and input are kept.
+- Tab content (`TabPages`) uses the Material **fade through** pattern, which is
+  the one Material recommends for bottom navigation. The old tab fades out first
+  (about 90 ms), then the new tab fades in while growing from 97 to 100 percent.
+  Only the incoming tab scales. There is no sideways slide, because sliding
+  suggests the tabs can be swiped between. All tabs stay alive, so scroll
+  position and input are kept.
 - Tapping the selected tab returns it to its first screen.
 
 ## Components

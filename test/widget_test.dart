@@ -2,7 +2,6 @@ import 'package:cairn/app.dart';
 import 'package:cairn/core/widgets/cairn_tab_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('opens on Today and switches tabs', (tester) async {

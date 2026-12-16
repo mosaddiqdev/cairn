@@ -1,5 +1,5 @@
 name: cairn
-description: Cairn is a private study tracker for friends.
+description: Cairn is a private study tracker for friends. Plan the day, tick it off, review at night.
 publish_to: 'none'
 
 # The release workflow overrides the version name and build number.

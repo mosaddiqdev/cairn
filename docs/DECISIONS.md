@@ -38,10 +38,27 @@ Add to it when a decision changes.
 - **Build config.** `SUPABASE_URL` and `SUPABASE_ANON_KEY` come from
   `--dart-define`. Without them the app shows a "Not configured" screen.
 
-## CI
+## How changes ship (CI)
 
-- Code is written without a local Dart SDK, so on **pull requests** CI runs
-  `dart format` and commits any changes (and the lockfile) back to the branch.
-  On `main` and in releases, formatting is only checked.
-- When analyze or tests fail on a pull request, CI posts the end of the log as a
-  PR comment, so the failure can be read without opening the Actions tab.
+Push a branch named `feat/...`, `fix/...` or `chore/...`. Then CI does the rest:
+
+1. Opens a pull request if there is none.
+2. Runs `dart format` and commits any changes (and the lockfile) back to the
+   branch. Code is written without a local Dart SDK, so this is automatic.
+3. Runs `flutter analyze` and `flutter test`.
+4. If they fail, posts the end of the log as a PR comment.
+5. If they pass, squash-merges the pull request and deletes the branch.
+6. If the merge changed app code (`lib/`, `android/`, `assets/`, `test/`, `tool/`,
+   `pubspec.yaml`), starts the release workflow.
+
+The release workflow builds the signed APK and publishes a pre-release named
+`v<pubspec version>-alpha.<run number>`. Pushing a `v*` tag by hand still works
+for stable versions.
+
+Exceptions:
+
+- A branch that changes `.github/workflows/` is not merged automatically (GitHub
+  does not let the workflow token do that). Merge that pull request by hand.
+- Pushes to `main` are only checked, never changed.
+- Requires the repository setting "Allow GitHub Actions to create and approve
+  pull requests" (Settings, Actions, General).

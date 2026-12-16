@@ -1,15 +1,15 @@
 name: CI
 
+# Every push to a work branch is checked. If the checks pass, CI merges the
+# branch into main and starts a release build. Pushes to main are only checked.
 on:
-  pull_request:
   push:
-    branches: [main]
+    branches: [main, "feat/**", "fix/**", "chore/**"]
 
-# Contents write lets the format step commit to pull request branches.
-# Pull requests write lets a failed run post its log as a comment.
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -18,11 +18,25 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: ${{ github.ref_name }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.head_ref || github.ref }}
+          fetch-depth: 0
+
+      - name: Open pull request
+        if: github.ref_name != 'main'
+        run: |
+          existing="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$existing" ]; then
+            gh pr create --base main --head "$BRANCH" \
+              --title "$(git log -1 --format=%s)" \
+              --body "Opened automatically by CI. It merges itself when the checks pass." \
+              || echo "::warning::Could not open a pull request. Turn on 'Allow GitHub Actions to create and approve pull requests' in Settings, Actions, General."
+          fi
 
       - uses: subosito/flutter-action@v2
         with:
@@ -35,21 +49,20 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Format (fixed automatically on pull requests)
-        if: github.event_name == 'pull_request'
+      - name: Format
         run: |
-          dart format .
-          if [ -n "$(git status --porcelain)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A
-            git commit -m "style: dart format and lockfile"
-            git push
+          if [ "$BRANCH" = "main" ]; then
+            dart format --output=none --set-exit-if-changed .
+          else
+            dart format .
+            if [ -n "$(git status --porcelain)" ]; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add -A
+              git commit -m "style: dart format and lockfile"
+              git push
+            fi
           fi
-
-      - name: Format check
-        if: github.event_name != 'pull_request'
-        run: dart format --output=none --set-exit-if-changed .
 
       - name: Analyze and test
         shell: bash
@@ -58,10 +71,10 @@ jobs:
           { flutter analyze; flutter test; } 2>&1 | tee ci.log
 
       - name: Post failure log
-        if: failure() && github.event_name == 'pull_request'
-        env:
-          GH_TOKEN: ${{ github.token }}
+        if: failure() && github.ref_name != 'main'
         run: |
+          number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          [ -n "$number" ] || exit 0
           [ -f ci.log ] || echo "No log. A step before analyze failed." > ci.log
           {
             echo '### CI failed'
@@ -70,4 +83,22 @@ jobs:
             tail -n 150 ci.log
             echo '```'
           } > comment.md
-          gh pr comment ${{ github.event.pull_request.number }} --body-file comment.md
+          gh pr comment "$number" --body-file comment.md
+
+      - name: Merge and release
+        if: success() && github.ref_name != 'main'
+        run: |
+          number="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$number" ]; then
+            echo "::warning::No open pull request to merge."
+            exit 0
+          fi
+          changed="$(git diff --name-only origin/main...HEAD)"
+          if echo "$changed" | grep -q '^\.github/workflows/'; then
+            echo "::notice::Workflow files changed. Merge this pull request by hand."
+            exit 0
+          fi
+          gh pr merge "$number" --squash --delete-branch
+          if echo "$changed" | grep -qE '^(lib/|android/|assets/|test/|tool/|pubspec\.yaml)'; then
+            gh workflow run release-apk.yml --ref main
+          fi

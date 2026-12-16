@@ -1,5 +1,7 @@
 name: Release APK
 
+# Runs when CI merges app changes into main, or when a version tag is pushed.
+# Every run publishes a GitHub release with the signed APK attached.
 on:
   push:
     tags:
@@ -63,9 +65,14 @@ jobs:
       - name: Work out version
         id: version
         run: |
-          TAG="${GITHUB_REF_NAME:-dev}"
-          echo "name=${TAG#v}" >> "$GITHUB_OUTPUT"
-          echo "prerelease=$([[ "$TAG" == *-alpha* || "$TAG" == *-beta* || "$TAG" == *-rc* ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            name="${GITHUB_REF_NAME#v}"
+          else
+            base="$(grep -m1 '^version:' pubspec.yaml | sed -E 's/^version: *//; s/\+.*//')"
+            name="${base}-alpha.${GITHUB_RUN_NUMBER}"
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$([[ "$name" == *-alpha* || "$name" == *-beta* || "$name" == *-rc* ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       - name: Build APK
         env:
@@ -85,17 +92,10 @@ jobs:
              "cairn-${{ steps.version.outputs.name }}.apk"
 
       - name: Publish release
-        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ steps.version.outputs.name }}
+          target_commitish: ${{ github.sha }}
           files: cairn-${{ steps.version.outputs.name }}.apk
           prerelease: ${{ steps.version.outputs.prerelease == 'true' }}
           generate_release_notes: true
-
-      - name: Keep APK as artifact (manual runs)
-        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: cairn-apk
-          path: cairn-*.apk
-          retention-days: 7

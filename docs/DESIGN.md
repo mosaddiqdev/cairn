@@ -28,17 +28,22 @@ hierarchy at higher density. We take the same principles:
 7. **Sustained focus.** Dark, low-glare, one accent, no motion for show.
 
 Do not copy Linear's look literally. Its style has become a template many
-products share. Cairn needs its own identity, set by the signature element below.
+products share. Cairn needs its own identity, set by the signature elements below.
 
-## Signature element: the two-lane day bar
+## Signature elements
 
-One memorable thing. Everything else stays quiet.
+Two memorable things. Everything else stays quiet.
 
-A thin horizontal bar pair at the top of Today and Review: one lane for **you**
-(accent color) and one for **your friend** (muted neutral). Each lane is split
-into one segment per task (the stones of the cairn) and fills as tasks are completed. It shows at a glance
-who is ahead without any numbers or labels. With three or more people, add one
-lane per person (neutral shades), keeping "you" in the accent.
+**The two-lane day bar.** A thin horizontal bar pair at the top of Today and
+Review: one lane for **you** (accent color) and one for **your friend** (muted
+neutral). Each lane is split into one segment per task (the stones of the cairn)
+and fills as tasks are completed. It shows at a glance who is ahead without any
+numbers or labels. With three or more people, add one lane per person (neutral
+shades), keeping "you" in the accent.
+
+**The stone in the tab bar.** A small accent stone hangs from the top edge of the
+tab bar and glides to the selected tab. It is the same stone as the day bar
+segments.
 
 Do not add other decorative or "hero" elements.
 
@@ -52,7 +57,7 @@ semantic colors that are used only to mean something.
 | Token | Hex | Use |
 | --- | --- | --- |
 | `canvas` | `#131415` | app background |
-| `surface` | `#1A1B1D` | grouped areas, bottom bar |
+| `surface` | `#1A1B1D` | grouped areas, tab bar |
 | `raised` | `#212224` | sheets, inputs, pressed rows |
 | `overlay` | `#28292C` | menus, dialogs |
 | `borderSubtle` | `#2A2B2E` | dividers between rows |
@@ -65,7 +70,7 @@ semantic colors that are used only to mean something.
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `accent` | `#7C9AE6` | your lane, focus ring, selected tab, links |
+| `accent` | `#7C9AE6` | your lane, the tab stone, focus ring, links |
 | `accentMuted` | `accent` at 16% | selected backgrounds |
 | `onAccent` | `#0F1012` | text on accent fills |
 
@@ -91,13 +96,29 @@ Rules:
 
 ## Typography
 
-- One family: **Inter**, bundled as an asset (not fetched at runtime).
-- Scale (sp): 12, 13, 14 (body default), 16, 20, 28. Nothing outside this scale.
-- Weights: 400 body, 500 labels and rows, 600 titles. No 700 or 800.
-- Titles use slightly tighter letter spacing; body uses default.
-- Use tabular figures for counts and times.
+Two families from the same designers, chosen to work together.
+
+- **Instrument Serif** for screen titles only (Today, History, Settings and
+  similar). 32 sp, regular weight, never bold, never italic. This is the one
+  place the app shows warmth.
+- **Instrument Sans** for everything else: rows, buttons, labels, body. A variable
+  font, used at weights 400, 500 and 600.
+- Scale (sp): 12, 13, 14 (body default), 16, 20, 32. Nothing outside this scale.
+- Weights: 400 body, 500 labels and rows, 600 section titles and the selected tab
+  label. No 700.
+- Section titles (20 sp and smaller) are Instrument Sans 600, not serif.
+- Use tabular figures for counts and times (`FontFeature.tabularFigures()`).
 - Sentence case everywhere. No ALL CAPS labels, no tracked-out eyebrow text.
-- Body line length stays short on phones by default; never full-bleed paragraphs on tablets.
+- Both fonts are downloaded by `tool/fetch_fonts.sh`, not fetched at runtime.
+- Build text styles with `CairnType.sans` and `CairnType.serif`.
+
+## Icons
+
+One set: **Phosphor** (`phosphoricons_flutter`).
+
+- Regular weight at rest. **Fill** for the selected tab and for status icons.
+- 20 px in rows, 24 px in bars. Never mix in Material or emoji icons.
+- An icon without a visible label gets a screen-reader label.
 
 ## Spacing, shape, depth
 
@@ -107,15 +128,30 @@ Rules:
 - Depth: **no drop shadows.** Separate layers by stepping surface color
   (`canvas`, `surface`, `raised`, `overlay`) and by 1 px borders where needed.
 - Lists are rows divided by hairlines, not stacks of identical cards.
-- Icons: one outline icon set, one stroke weight, 20 px in rows, 24 px in bars.
-  No emoji as icons.
 
 ## Motion
 
-- Motion answers an action: a sheet opening, a task being checked, a lane filling.
-- Duration 120 to 180 ms, ease-out. Nothing loops, bounces or pulses.
-- No entrance animations on screen load, no staggered fade-ups, no hover-style effects.
-- Respect the system "remove animations" setting.
+- Motion answers an action: a tab change, a sheet opening, a task being checked,
+  a lane filling.
+- Duration 120 to 180 ms, ease-out cubic (`CairnMotion`). Nothing loops, bounces
+  or pulses.
+- No entrance animations on screen load, no staggered fade-ups, no hover-style
+  effects.
+- Zero duration when the system asks to remove animations (`CairnMotion.resolve`).
+
+## Navigation
+
+The bottom bar is custom (`CairnTabBar`), not Material's `NavigationBar`.
+
+- Three tabs, each with an icon above a label. Labels are always visible.
+- A 20 x 3 accent stone hangs from the top hairline and glides to the selected
+  tab (180 ms).
+- The selected tab swaps its icon from Regular to Fill with a quick fade and
+  scale, and its label brightens and moves from weight 500 to 600.
+- Pressing a tab scales it to 94 percent. Changing tab gives a light haptic tick.
+- Tab content (`TabPages`) cross-fades with a 4 percent sideways slide toward the
+  side of the new tab. All tabs stay alive, so scroll position and input are kept.
+- Tapping the selected tab returns it to its first screen.
 
 ## Components
 
@@ -152,7 +188,8 @@ Example: "Photo didn't upload. Check your connection and try again."
 Do not ship any of these:
 
 - Purple or blue-to-purple gradients, gradient text, gradient washes, glowing borders
-- Glassmorphism and blurred translucent panels as a default look
+- Glassmorphism and blurred translucent panels as a default look, including a
+  floating blurred pill as the navigation bar
 - A near-black background with one neon accent (acid green, vermilion)
 - Stacks of identical rounded cards with the same soft grey shadow
 - A single word accented in a headline; all-caps tracked eyebrow labels over every title
@@ -177,9 +214,11 @@ decoration.
 
 ## Implementation rules (Flutter)
 
-- All tokens live in `lib/core/theme/` as a `ThemeExtension` plus a `ThemeData`
-  built from an explicit `ColorScheme`. Widgets read tokens from the theme.
+- All tokens live in `lib/core/theme/` as constants (`CairnColors`, `CairnSpace`,
+  `CairnRadius`, `CairnMotion`, `CairnType`) and one `ThemeData` built from an
+  explicit `ColorScheme`. Widgets read tokens from these.
 - No `Color(0x...)`, raw font sizes or raw paddings in feature code.
-- Shared widgets (`TaskRow`, `DayBar`, `StatusIcon`, `CairnButton`) live in
-  `lib/core/widgets/`. Build a shared widget only when a second use appears.
+- Shared widgets (`TaskRow`, `DayBar`, `StatusIcon`, `CairnButton`,
+  `CairnTabBar`) live in `lib/core/widgets/`. Build a shared widget only when a
+  second use appears.
 - Before finishing UI work, view it on a real phone, in the dark, at arm's length.

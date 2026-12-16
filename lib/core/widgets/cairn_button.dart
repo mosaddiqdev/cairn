@@ -56,11 +56,7 @@ class CairnButton extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(CairnRadius.control),
       ),
-      textStyle: const TextStyle(
-        fontFamily: 'Inter',
-        fontSize: 14,
-        fontWeight: FontWeight.w500,
-      ),
+      textStyle: Theme.of(context).textTheme.labelLarge,
     );
 
     final content = loading

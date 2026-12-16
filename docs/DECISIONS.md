@@ -10,9 +10,12 @@ Add to it when a decision changes.
   `package:flutter/material.dart`.
 - **State and routing.** `flutter_riverpod` 3 (no code generation) and
   `go_router` 18.
-- **Supabase client.** `supabase_flutter` stays on the v2 line (`^2.17.2`). The v3
-  major release exists and changes the API. Upgrading is its own task, with its
-  own PR.
+- **Supabase client.** `supabase_flutter` stays on the v2 line (`^2.17.2`) and
+  initializes with `publishableKey`. The v3 major release exists and changes the
+  API. Upgrading is its own task, with its own PR.
+- **Icons.** Phosphor, through `phosphoricons_flutter` (the community package that
+  works with Dart 3; the original `phosphor_flutter` does not compile). Regular
+  weight at rest, Fill for selected and status icons. Do not mix in Material icons.
 
 ## Project setup
 
@@ -20,11 +23,18 @@ Add to it when a decision changes.
   Earlier docs said `app.cairn.study`. Changing the id after friends install the
   app would break updates, so keep it.
 - **Theme tokens** are `abstract final class` constants (`CairnColors`,
-  `CairnSpace`, `CairnRadius`), not a `ThemeExtension`. There is one dark theme,
-  so nothing needs to vary.
-- **Fonts.** Inter is not committed. `tool/fetch_fonts.sh` downloads a pinned
-  release and checks its checksums. CI and the release workflow run it. Locally,
-  run `bash tool/fetch_fonts.sh` once before `flutter run`.
+  `CairnSpace`, `CairnRadius`, `CairnMotion`, `CairnType`), not a `ThemeExtension`.
+  There is one dark theme, so nothing needs to vary.
+- **Fonts.** Instrument Serif (screen titles only) and Instrument Sans (everything
+  else). Neither is committed. `tool/fetch_fonts.sh` downloads them from a pinned
+  commit of the Google Fonts repository and checks their checksums. CI and the
+  release workflow run it. Locally, run `bash tool/fetch_fonts.sh` once before
+  `flutter run`. Instrument Sans is a variable font, so text styles come from
+  `CairnType.sans`, which sets the weight axis. Do not build raw `TextStyle`s with
+  a `fontWeight` alone.
+- **Navigation.** The bottom bar is custom (`CairnTabBar`), not Material's
+  `NavigationBar`. Tab content moves with `TabPages`, a cross-fade plus a small
+  slide, through `StatefulShellRoute`'s `navigatorContainerBuilder`.
 - **Build config.** `SUPABASE_URL` and `SUPABASE_ANON_KEY` come from
   `--dart-define`. Without them the app shows a "Not configured" screen.
 

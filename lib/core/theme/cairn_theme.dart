@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'cairn_colors.dart';
 import 'cairn_tokens.dart';
+import 'cairn_type.dart';
 
 /// The single Cairn theme: dark, charcoal, built from explicit tokens.
 final ThemeData cairnTheme = _buildTheme();
@@ -29,7 +30,7 @@ ThemeData _buildTheme() {
   return ThemeData(
     colorScheme: scheme,
     scaffoldBackgroundColor: CairnColors.canvas,
-    fontFamily: 'Inter',
+    fontFamily: CairnType.sansFamily,
     textTheme: _buildTextTheme(),
     splashFactory: NoSplash.splashFactory,
     highlightColor: CairnColors.raised,
@@ -58,31 +59,6 @@ ThemeData _buildTheme() {
       errorBorder: _outline(CairnColors.danger),
       focusedErrorBorder: _outline(CairnColors.danger, width: 1.5),
     ),
-    navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: CairnColors.surface,
-      surfaceTintColor: Colors.transparent,
-      elevation: 0,
-      height: 64,
-      indicatorColor: CairnColors.accentMuted,
-      iconTheme: WidgetStateProperty.resolveWith(
-        (states) => IconThemeData(
-          size: 24,
-          color: states.contains(WidgetState.selected)
-              ? CairnColors.accent
-              : CairnColors.textMuted,
-        ),
-      ),
-      labelTextStyle: WidgetStateProperty.resolveWith(
-        (states) => TextStyle(
-          fontFamily: 'Inter',
-          fontSize: 12,
-          fontWeight: FontWeight.w500,
-          color: states.contains(WidgetState.selected)
-              ? CairnColors.text
-              : CairnColors.textMuted,
-        ),
-      ),
-    ),
   );
 }
 
@@ -93,45 +69,29 @@ OutlineInputBorder _outline(Color color, {double width = 1}) {
   );
 }
 
-/// The type scale from docs/DESIGN.md: 12, 13, 14, 16, 20, 28 sp.
+/// The type scale from docs/DESIGN.md: 12, 13, 14, 16, 20, 32.
 TextTheme _buildTextTheme() {
-  const base = TextStyle(
-    fontFamily: 'Inter',
-    color: CairnColors.text,
-    fontWeight: FontWeight.w400,
-    height: 1.4,
-  );
-
   return TextTheme(
-    headlineMedium: base.copyWith(
-      fontSize: 28,
-      fontWeight: FontWeight.w600,
-      letterSpacing: -0.6,
-      height: 1.2,
-    ),
-    titleLarge: base.copyWith(
-      fontSize: 20,
-      fontWeight: FontWeight.w600,
-      letterSpacing: -0.3,
+    headlineMedium: CairnType.serif(32),
+    titleLarge: CairnType.sans(
+      20,
+      weight: FontWeight.w600,
       height: 1.3,
+      letterSpacing: -0.2,
     ),
-    titleMedium: base.copyWith(
-      fontSize: 16,
-      fontWeight: FontWeight.w600,
-      height: 1.3,
-    ),
-    bodyLarge: base.copyWith(fontSize: 16),
-    bodyMedium: base.copyWith(fontSize: 14),
-    bodySmall: base.copyWith(fontSize: 13, color: CairnColors.textMuted),
-    labelLarge: base.copyWith(fontSize: 14, fontWeight: FontWeight.w500),
-    labelMedium: base.copyWith(
-      fontSize: 13,
-      fontWeight: FontWeight.w500,
+    titleMedium: CairnType.sans(16, weight: FontWeight.w600, height: 1.3),
+    bodyLarge: CairnType.sans(16),
+    bodyMedium: CairnType.sans(14),
+    bodySmall: CairnType.sans(13, color: CairnColors.textMuted),
+    labelLarge: CairnType.sans(14, weight: FontWeight.w500),
+    labelMedium: CairnType.sans(
+      13,
+      weight: FontWeight.w500,
       color: CairnColors.textMuted,
     ),
-    labelSmall: base.copyWith(
-      fontSize: 12,
-      fontWeight: FontWeight.w500,
+    labelSmall: CairnType.sans(
+      12,
+      weight: FontWeight.w500,
       color: CairnColors.textMuted,
     ),
   );

@@ -1,6 +1,7 @@
 import 'package:cairn/core/models/task_status.dart';
 import 'package:cairn/core/theme/cairn_theme.dart';
 import 'package:cairn/core/widgets/cairn_button.dart';
+import 'package:cairn/core/widgets/cairn_tab_bar.dart';
 import 'package:cairn/core/widgets/status_icon.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -46,5 +47,37 @@ void main() {
 
     expect(find.bySemanticsLabel('Done'), findsOneWidget);
     semantics.dispose();
+  });
+
+  testWidgets('CairnTabBar reports the tapped tab', (tester) async {
+    var selected = -1;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: cairnTheme,
+        home: Scaffold(
+          bottomNavigationBar: CairnTabBar(
+            tabs: const [
+              CairnTab(
+                label: 'One',
+                icon: Icons.circle_outlined,
+                activeIcon: Icons.circle,
+              ),
+              CairnTab(
+                label: 'Two',
+                icon: Icons.square_outlined,
+                activeIcon: Icons.square,
+              ),
+            ],
+            currentIndex: 0,
+            onSelected: (index) => selected = index,
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Two'));
+    await tester.pump();
+
+    expect(selected, 1);
   });
 }

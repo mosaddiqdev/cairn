@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/cairn_colors.dart';
 import '../theme/cairn_tokens.dart';
+import 'screen_title.dart';
 
 /// A titled screen with one line of text. Used until each screen is built.
 class ScreenPlaceholder extends StatelessWidget {
@@ -16,7 +17,6 @@ class ScreenPlaceholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
@@ -28,16 +28,12 @@ class ScreenPlaceholder extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Semantics(
-              header: true,
-              child: Text(title, style: textTheme.headlineMedium),
-            ),
+            ScreenTitle(title),
             const SizedBox(height: CairnSpace.sm),
             Text(
               message,
-              style: textTheme.bodyMedium?.copyWith(
-                color: CairnColors.textMuted,
-              ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: CairnColors.textMuted),
             ),
           ],
         ),

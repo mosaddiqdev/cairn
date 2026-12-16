@@ -76,8 +76,7 @@ class _RoomGateScreenState extends ConsumerState<RoomGateScreen> {
     final textTheme = Theme.of(context).textTheme;
     return FormScreen(
       title: 'Your room',
-      message:
-          'A room is where you and your friends share your days. Create one, or join a friend\'s with their code.',
+      message: 'A room is where you and your friends share your days. Create one, or join a friend\'s with their code.',
       children: [
         Text('Create a room', style: textTheme.titleMedium),
         const SizedBox(height: CairnSpace.md),

@@ -28,4 +28,5 @@ String authErrorMessage(Object error) {
   return _offline;
 }
 
-const _offline = "Couldn't reach the server. Check your connection and try again.";
+const _offline =
+    "Couldn't reach the server. Check your connection and try again.";

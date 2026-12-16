@@ -22,10 +22,7 @@ Widget _app({AppUser? user, Room? room}) {
 
 Future<void> _openTab(WidgetTester tester, String label) async {
   await tester.tap(
-    find.descendant(
-      of: find.byType(CairnTabBar),
-      matching: find.text(label),
-    ),
+    find.descendant(of: find.byType(CairnTabBar), matching: find.text(label)),
   );
   await tester.pumpAndSettle();
 }
@@ -65,8 +62,10 @@ void main() {
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
 
-    expect(find.text('Use the email and password you signed up with.'),
-        findsOneWidget);
+    expect(
+      find.text('Use the email and password you signed up with.'),
+      findsOneWidget,
+    );
     expect(find.text('Create an account'), findsOneWidget);
     expect(find.byType(CairnTabBar), findsNothing);
   });

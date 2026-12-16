@@ -4,6 +4,7 @@ import '../../features/rooms/state/room_providers.dart';
 import '../theme/cairn_colors.dart';
 import '../theme/cairn_tokens.dart';
 import '../widgets/cairn_button.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Shown while the app finds out who is signed in and which room they are in.

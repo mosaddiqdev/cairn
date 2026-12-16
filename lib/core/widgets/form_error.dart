@@ -32,9 +32,8 @@ class FormError extends StatelessWidget {
             Expanded(
               child: Text(
                 text,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: CairnColors.danger),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: CairnColors.danger),
               ),
             ),
           ],

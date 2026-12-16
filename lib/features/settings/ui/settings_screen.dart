@@ -140,9 +140,8 @@ class _InviteCodeRowState extends State<_InviteCodeRow> {
       children: [
         Text(
           'Invite code',
-          style: Theme.of(
-            context,
-          ).textTheme.bodyMedium?.copyWith(color: CairnColors.textMuted),
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: CairnColors.textMuted),
         ),
         const Spacer(),
         Text(

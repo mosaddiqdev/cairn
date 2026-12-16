@@ -18,8 +18,15 @@ abstract final class CairnRadius {
 
 /// Motion answers an action. Nothing loops, bounces or pulses.
 abstract final class CairnMotion {
+  /// Small feedback, such as a pressed tab.
   static const fast = Duration(milliseconds: 120);
+
+  /// Indicators and icon swaps.
   static const base = Duration(milliseconds: 180);
+
+  /// Changing tab: the old screen fades out, then the new one fades in.
+  static const page = Duration(milliseconds: 260);
+
   static const curve = Curves.easeOutCubic;
 
   /// Zero when the system asks to remove animations.

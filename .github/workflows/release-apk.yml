@@ -18,7 +18,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -26,6 +26,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+          cache: gradle
 
       - uses: subosito/flutter-action@v2
         with:
@@ -74,17 +75,26 @@ jobs:
           echo "name=$name" >> "$GITHUB_OUTPUT"
           echo "prerelease=$([[ "$name" == *-alpha* || "$name" == *-beta* || "$name" == *-rc* ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
+      # Maven Central sometimes answers 429 (too many requests) to shared runners.
+      # Retrying after a pause fixes it.
       - name: Build APK
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
-          flutter build apk --release \
-            --target-platform android-arm64 \
-            --build-name "${{ steps.version.outputs.name }}" \
-            --build-number "${{ github.run_number }}" \
-            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
-            --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
+          for attempt in 1 2 3; do
+            if flutter build apk --release \
+              --target-platform android-arm64 \
+              --build-name "${{ steps.version.outputs.name }}" \
+              --build-number "${{ github.run_number }}" \
+              --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+              --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"; then
+              exit 0
+            fi
+            echo "Build attempt $attempt failed."
+            [ "$attempt" = 3 ] || sleep 60
+          done
+          exit 1
 
       - name: Name the APK
         run: |

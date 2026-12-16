@@ -30,6 +30,10 @@ jobs:
       - name: Open pull request
         if: github.ref_name != 'main'
         run: |
+          if [ "$(git rev-list --count origin/main..HEAD)" = "0" ]; then
+            echo "No commits ahead of main yet. Skipping."
+            exit 0
+          fi
           existing="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
           if [ -z "$existing" ]; then
             gh pr create --base main --head "$BRANCH" \

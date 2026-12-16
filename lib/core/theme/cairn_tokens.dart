@@ -1,3 +1,5 @@
+import 'package:material_ui/material_ui.dart';
+
 /// Spacing on a 4 pt grid.
 abstract final class CairnSpace {
   static const double xs = 4;
@@ -12,4 +14,16 @@ abstract final class CairnSpace {
 abstract final class CairnRadius {
   static const double control = 6;
   static const double container = 10;
+}
+
+/// Motion answers an action. Nothing loops, bounces or pulses.
+abstract final class CairnMotion {
+  static const fast = Duration(milliseconds: 120);
+  static const base = Duration(milliseconds: 180);
+  static const curve = Curves.easeOutCubic;
+
+  /// Zero when the system asks to remove animations.
+  static Duration resolve(BuildContext context, Duration duration) {
+    return MediaQuery.disableAnimationsOf(context) ? Duration.zero : duration;
+  }
 }

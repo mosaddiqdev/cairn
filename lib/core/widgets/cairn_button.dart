@@ -26,24 +26,21 @@ class CairnButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (
-      Color? background,
-      Color foreground,
-      BorderSide? side,
-    ) = switch (variant) {
-      CairnButtonVariant.primary => (
-        CairnColors.text,
-        CairnColors.canvas,
-        null,
-      ),
-      CairnButtonVariant.secondary => (
-        CairnColors.raised,
-        CairnColors.text,
-        const BorderSide(color: CairnColors.border),
-      ),
-      CairnButtonVariant.ghost => (null, CairnColors.text, null),
-      CairnButtonVariant.destructive => (null, CairnColors.danger, null),
-    };
+    final (Color? background, Color foreground, BorderSide? side) =
+        switch (variant) {
+          CairnButtonVariant.primary => (
+            CairnColors.text,
+            CairnColors.canvas,
+            null,
+          ),
+          CairnButtonVariant.secondary => (
+            CairnColors.raised,
+            CairnColors.text,
+            const BorderSide(color: CairnColors.border),
+          ),
+          CairnButtonVariant.ghost => (null, CairnColors.text, null),
+          CairnButtonVariant.destructive => (null, CairnColors.danger, null),
+        };
 
     final style = FilledButton.styleFrom(
       backgroundColor: background,
@@ -56,11 +53,7 @@ class CairnButton extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(CairnRadius.control),
       ),
-      textStyle: const TextStyle(
-        fontFamily: 'Inter',
-        fontSize: 14,
-        fontWeight: FontWeight.w500,
-      ),
+      textStyle: Theme.of(context).textTheme.labelLarge,
     );
 
     final content = loading
@@ -72,9 +65,14 @@ class CairnButton extends StatelessWidget {
     final onTap = loading ? null : onPressed;
 
     final button = switch (variant) {
-      CairnButtonVariant.primary || CairnButtonVariant.secondary =>
-        FilledButton(onPressed: onTap, style: style, child: content),
-      CairnButtonVariant.ghost || CairnButtonVariant.destructive => TextButton(
+      CairnButtonVariant.primary ||
+      CairnButtonVariant.secondary => FilledButton(
+        onPressed: onTap,
+        style: style,
+        child: content,
+      ),
+      CairnButtonVariant.ghost ||
+      CairnButtonVariant.destructive => TextButton(
         onPressed: onTap,
         style: style,
         child: content,

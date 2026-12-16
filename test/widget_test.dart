@@ -6,6 +6,7 @@ import 'package:cairn/features/rooms/data/room.dart';
 import 'package:cairn/features/rooms/state/room_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _user = AppUser(id: 'u1', email: 'ana@example.com', displayName: 'Ana');
 const _room = Room(id: 'r1', name: 'Study group', inviteCode: 'AB12CD34');

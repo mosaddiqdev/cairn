@@ -3,6 +3,33 @@
 Where the code differs from the original plan in the other docs, this file wins.
 Add to it when a decision changes.
 
+## Design reference
+
+The approved screens are in the design canvas:
+https://claude.ai/artifact/3hzvrpYTUsiY9HLf4Vkv8L
+
+It overrides `docs/DESIGN.md` where they differ. The main changes:
+
+- **The signature element is the cairn, not the two-lane bar.** Each person's day
+  is a stack of stones, one per task. Finished tasks are solid stones at the base,
+  tasks still to do are hollow stones on top. You are the accent color, a friend is
+  muted grey. The stack stops growing at 8 stones (`CairnStack.maxStones`); the
+  count under it stays exact. Empty stones use `CairnColors.outline`.
+- **Screen titles are 44 sp serif** (`ScreenTitle`). Today's title is the weekday,
+  with the date under it.
+- **Task rows are 16 sp** with dividers inset to the text, not full width. Done
+  tasks are dimmed. Status icons are outlined for done and missed, half filled for
+  partial.
+- **Today groups tasks as "Up next" then "Done".** Friends appear as one summary
+  row each (avatar, name, their next task), not as full lists.
+- **The add button sits in the Today header** (44 dp, near-white, rounded 10).
+- **History is a month heat map**, shaded by how much was finished, with the
+  selected day's summary and review note below.
+- **Settings leads with the invite code** in its own block, then People and
+  Reminders as grouped lists.
+- **Welcome, Log in and Sign up** follow the canvas (stones mark, serif titles,
+  "Continue with Google"). Not built yet, see `docs/BACKLOG.md`.
+
 ## Flutter and packages
 
 - **Material imports.** Flutter 3.47 and later moved Material into a standalone
@@ -39,6 +66,18 @@ Add to it when a decision changes.
   Material advises against it for bottom navigation.
 - **Build config.** `SUPABASE_URL` and `SUPABASE_ANON_KEY` come from
   `--dart-define`. Without them the app shows a "Not configured" screen.
+
+## Data and state
+
+- **Dates.** A task's `day` is the person's local calendar date, sent as
+  `yyyy-MM-dd` (`dayKey`). Never derive it from UTC. `todayProvider` is refreshed
+  when the app returns to the front.
+- **Optimistic updates.** Ticking, changing status and deleting update the screen
+  first and roll back if saving fails. Adding waits for the server so the new task
+  has its real id.
+- **Tests never touch Supabase.** Override `taskRepositoryProvider` with
+  `FakeTaskRepository` (in `test/support/`), and override `authUserProvider`,
+  `currentRoomProvider` and `roomMembersProvider`.
 
 ## How changes ship (CI)
 

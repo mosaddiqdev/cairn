@@ -20,8 +20,9 @@ see each other's day. It is built for personal use, not for the Play Store.
 
 | File | Read it when you |
 | --- | --- |
-| `docs/DECISIONS.md` | want to know where the code differs from the other docs (it wins) |
+| `docs/DECISIONS.md` | want to know where the code differs from the other docs (it wins), and for the link to the approved design canvas |
 | `docs/ROADMAP.md` | need to know what to build next and in what order |
+| `docs/BACKLOG.md` | want ideas that are decided or designed but parked |
 | `docs/PRODUCT.md` | need scope, screens, data model, naming |
 | `docs/DESIGN.md` | build or change any UI |
 | `docs/ENGINEERING.md` | write any code (architecture, speed, quality rules) |
@@ -30,8 +31,8 @@ see each other's day. It is built for personal use, not for the Play Store.
 
 ## Non-negotiable rules
 
-1. No secrets in the repo. Never commit keystores, `key.properties`, or the
-   Supabase `service_role` key. The app only ever uses the anon key.
+1. No secrets in the repo. Never commit keystores, `key.properties`, API keys or
+   the Supabase `service_role` key. The app only ever uses the public client key.
 2. Every table has Row Level Security. Only room members can read a room's data.
 3. UI values (colors, spacing, radii, type) come from the theme tokens in
    `lib/core/theme/`. No hard-coded hex values or magic numbers in widgets.
@@ -39,8 +40,8 @@ see each other's day. It is built for personal use, not for the Play Store.
    Prefer the standard library and Flutter itself.
 5. Keep it small. No speculative abstractions, no unused code, no feature the
    task did not ask for.
-6. The design must not look AI-generated. Follow `docs/DESIGN.md`, including its
-   "Avoid" list.
+6. The design must not look AI-generated. Follow the design canvas and
+   `docs/DESIGN.md`, including its "Avoid" list.
 7. Do not edit `.github/workflows/` or signing config unless the task is about
    release work.
 8. Fonts are downloaded, not committed. Run `bash tool/fetch_fonts.sh` before
@@ -53,7 +54,7 @@ A task is done only when all of these are true:
 - `flutter analyze` (zero issues) and `flutter test` pass. `dart format` is
   applied (CI also fixes formatting on pull requests)
 - Behavior was run on a real device or emulator, not only compiled
-- New UI follows `docs/DESIGN.md` and works at 1.3x font scale
+- New UI matches the design canvas and works at 1.3x font scale
 - No new `print`, `TODO`, commented-out code or dead code
 - Long lists use lazy builders, and nothing slow runs inside `build()`
 - The PR description states assumptions, what changed, and how it was tested

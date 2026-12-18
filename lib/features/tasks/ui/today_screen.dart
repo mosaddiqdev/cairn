@@ -72,7 +72,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
     final next = task.status == TaskStatus.done
         ? TaskStatus.pending
         : TaskStatus.done;
-    return _run(() => ref.read(todayTasksProvider.notifier).setStatus(task, next));
+    return _run(
+      () => ref.read(todayTasksProvider.notifier).setStatus(task, next),
+    );
   }
 
   Future<void> _showStatus(Task task) {
@@ -216,15 +218,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
                     ),
                   ),
                 ),
-              ..._section(
-                title: 'Up next',
-                tasks: view.upNext,
-                muted: false,
-              ),
+              ..._section(title: 'Up next', tasks: view.upNext, muted: false),
               ..._section(title: 'Done', tasks: view.done, muted: true),
               SliverList.builder(
                 itemCount: view.friends.length,
-                itemBuilder: (context, index) => _FriendRow(view.friends[index]),
+                itemBuilder: (context, index) =>
+                    _FriendRow(view.friends[index]),
               ),
               const SliverToBoxAdapter(child: SizedBox(height: CairnSpace.xl)),
             ],
@@ -259,7 +258,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
               ),
               Text(
                 '${tasks.length}',
-                style: textTheme.bodyMedium?.copyWith(color: CairnColors.textMuted),
+                style: textTheme.bodyMedium?.copyWith(
+                  color: CairnColors.textMuted,
+                ),
               ),
             ],
           ),
@@ -399,7 +400,9 @@ class _FriendRow extends StatelessWidget {
             ),
             child: Text(
               initial,
-              style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+              style: textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
           const SizedBox(width: CairnSpace.md + 2),
@@ -409,7 +412,9 @@ class _FriendRow extends StatelessWidget {
               children: [
                 Text(
                   friend.name,
-                  style: textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
+                  style: textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 Text(
                   summary,

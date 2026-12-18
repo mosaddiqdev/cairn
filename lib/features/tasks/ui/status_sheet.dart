@@ -22,11 +22,8 @@ Future<void> showStatusSheet({
         top: Radius.circular(CairnRadius.container),
       ),
     ),
-    builder: (context) => _StatusSheet(
-      task: task,
-      onStatus: onStatus,
-      onDelete: onDelete,
-    ),
+    builder: (context) =>
+        _StatusSheet(task: task, onStatus: onStatus, onDelete: onDelete),
   );
 }
 

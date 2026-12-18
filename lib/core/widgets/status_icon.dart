@@ -18,7 +18,10 @@ class StatusIcon extends StatelessWidget {
         PhosphorIconsRegular.circle,
         CairnColors.textMuted,
       ),
-      TaskStatus.done => (PhosphorIconsRegular.checkCircle, CairnColors.success),
+      TaskStatus.done => (
+        PhosphorIconsRegular.checkCircle,
+        CairnColors.success,
+      ),
       TaskStatus.partial => (PhosphorIconsFill.circleHalf, CairnColors.warning),
       TaskStatus.missed => (PhosphorIconsRegular.xCircle, CairnColors.danger),
     };

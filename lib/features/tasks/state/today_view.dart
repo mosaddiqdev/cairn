@@ -50,7 +50,8 @@ final class TodayView {
       ...byFriend.keys,
     };
     final friends = <FriendDay>[
-      for (final id in friendIds) _friend(id, names[id] ?? 'Friend', byFriend[id]),
+      for (final id in friendIds)
+        _friend(id, names[id] ?? 'Friend', byFriend[id]),
     ]..sort((a, b) => a.name.compareTo(b.name));
 
     return TodayView(upNext: upNext, done: done, friends: friends);

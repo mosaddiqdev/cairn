@@ -49,7 +49,8 @@ class CairnStack extends StatelessWidget {
                   duration: duration,
                   curve: CairnMotion.curve,
                   width: count > 1
-                      ? _bottomWidth - i * (_bottomWidth - _topWidth) / (count - 1)
+                      ? _bottomWidth -
+                            i * (_bottomWidth - _topWidth) / (count - 1)
                       : 64,
                   height: stoneHeight,
                   decoration: BoxDecoration(

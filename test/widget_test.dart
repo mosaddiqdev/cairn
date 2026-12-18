@@ -64,7 +64,9 @@ Future<void> _openTab(WidgetTester tester, String label) async {
 }
 
 void main() {
-  testWidgets('Today shows my tasks and a summary of my friend', (tester) async {
+  testWidgets('Today shows my tasks and a summary of my friend', (
+    tester,
+  ) async {
     await tester.pumpWidget(_app(user: _user, room: _room));
     await tester.pumpAndSettle();
 

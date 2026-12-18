@@ -65,7 +65,8 @@ class _AddTaskSheetState extends ConsumerState<AddTaskSheet> {
     } on Exception {
       if (mounted) {
         setState(() {
-          _error = "Couldn't add the task. Check your connection and try again.";
+          _error =
+              "Couldn't add the task. Check your connection and try again.";
           _loading = false;
         });
       }
@@ -123,11 +124,7 @@ class _AddTaskSheetState extends ConsumerState<AddTaskSheet> {
           ),
           const SizedBox(height: CairnSpace.lg),
           FormError(_error),
-          CairnButton(
-            label: 'Add task',
-            loading: _loading,
-            onPressed: _submit,
-          ),
+          CairnButton(label: 'Add task', loading: _loading, onPressed: _submit),
         ],
       ),
     );

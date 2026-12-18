@@ -1,0 +1,47 @@
+import 'package:cairn/core/models/task_status.dart';
+import 'package:cairn/features/tasks/data/task.dart';
+import 'package:cairn/features/tasks/data/task_repository.dart';
+
+/// An in-memory stand-in for the real repository, so tests never touch Supabase.
+class FakeTaskRepository implements TaskRepository {
+  FakeTaskRepository(this.tasks);
+
+  final List<Task> tasks;
+  final Map<String, TaskStatus> statuses = {};
+  int _next = 100;
+
+  @override
+  Future<List<Task>> tasksForDay({
+    required String roomId,
+    required DateTime day,
+  }) async => List.of(tasks);
+
+  @override
+  Future<Task> add({
+    required String roomId,
+    required String userId,
+    required DateTime day,
+    required String title,
+    required int position,
+  }) async {
+    final task = Task(
+      id: 'new${_next++}',
+      userId: userId,
+      title: title,
+      status: TaskStatus.pending,
+      position: position,
+    );
+    tasks.add(task);
+    return task;
+  }
+
+  @override
+  Future<void> setStatus(String id, TaskStatus status) async {
+    statuses[id] = status;
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    tasks.removeWhere((task) => task.id == id);
+  }
+}

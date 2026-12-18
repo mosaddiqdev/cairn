@@ -16,11 +16,14 @@ class StatusIcon extends StatelessWidget {
     final (icon, color) = switch (status) {
       TaskStatus.pending => (
         PhosphorIconsRegular.circle,
-        CairnColors.textFaint,
+        CairnColors.textMuted,
       ),
-      TaskStatus.done => (PhosphorIconsFill.checkCircle, CairnColors.success),
+      TaskStatus.done => (
+        PhosphorIconsRegular.checkCircle,
+        CairnColors.success,
+      ),
       TaskStatus.partial => (PhosphorIconsFill.circleHalf, CairnColors.warning),
-      TaskStatus.missed => (PhosphorIconsFill.xCircle, CairnColors.danger),
+      TaskStatus.missed => (PhosphorIconsRegular.xCircle, CairnColors.danger),
     };
     return Icon(icon, size: size, color: color, semanticLabel: status.label);
   }

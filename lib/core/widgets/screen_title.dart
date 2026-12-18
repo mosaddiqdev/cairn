@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-/// A screen title in the serif face. Marked as a heading for screen readers.
+import '../theme/cairn_type.dart';
+
+/// A screen title in the large serif face. Marked as a heading for screen readers.
 class ScreenTitle extends StatelessWidget {
   const ScreenTitle(this.text, {super.key});
 
@@ -10,7 +12,7 @@ class ScreenTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       header: true,
-      child: Text(text, style: Theme.of(context).textTheme.headlineMedium),
+      child: Text(text, style: CairnType.serif(44, height: 1)),
     );
   }
 }

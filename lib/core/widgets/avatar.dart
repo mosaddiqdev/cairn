@@ -22,7 +22,10 @@ class Avatar extends StatelessWidget {
           color: CairnColors.overlay,
           shape: BoxShape.circle,
         ),
-        child: Text(initial, style: CairnType.sans(14, weight: FontWeight.w600, height: 1)),
+        child: Text(
+          initial,
+          style: CairnType.sans(14, weight: FontWeight.w600, height: 1),
+        ),
       ),
     );
   }

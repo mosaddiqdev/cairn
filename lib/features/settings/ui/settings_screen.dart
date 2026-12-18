@@ -81,7 +81,9 @@ class _InviteCardState extends State<_InviteCard> {
   /// "AB12CD34" is shown as "AB12 CD34" so it is easy to read out loud.
   String get _spaced {
     final code = widget.room.inviteCode;
-    return code.length == 8 ? '${code.substring(0, 4)} ${code.substring(4)}' : code;
+    return code.length == 8
+        ? '${code.substring(0, 4)} ${code.substring(4)}'
+        : code;
   }
 
   @override
@@ -148,7 +150,9 @@ class _People extends StatelessWidget {
             Text('People', style: textTheme.titleMedium),
             Text(
               '$count',
-              style: textTheme.bodyMedium?.copyWith(color: CairnColors.textMuted),
+              style: textTheme.bodyMedium?.copyWith(
+                color: CairnColors.textMuted,
+              ),
             ),
           ],
         ),
@@ -216,7 +220,9 @@ class _PersonRow extends StatelessWidget {
           if (end != null)
             Text(
               end,
-              style: textTheme.bodyMedium?.copyWith(color: CairnColors.textMuted),
+              style: textTheme.bodyMedium?.copyWith(
+                color: CairnColors.textMuted,
+              ),
             ),
         ],
       ),

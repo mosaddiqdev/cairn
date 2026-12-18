@@ -92,7 +92,8 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     } on Exception {
       if (mounted) {
         setState(() {
-          _error = "Couldn't save your review. Check your connection and try again.";
+          _error =
+              "Couldn't save your review. Check your connection and try again.";
           _loading = false;
         });
       }
@@ -313,7 +314,10 @@ class _MoodButton extends StatelessWidget {
             child: SizedBox(
               height: 48,
               child: Center(
-                child: Text(label, style: CairnType.sans(14, weight: FontWeight.w500)),
+                child: Text(
+                  label,
+                  style: CairnType.sans(14, weight: FontWeight.w500),
+                ),
               ),
             ),
           ),
@@ -351,7 +355,12 @@ class _StatusChip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: CairnType.sans(12, weight: FontWeight.w500, color: color, height: 1.3),
+        style: CairnType.sans(
+          12,
+          weight: FontWeight.w500,
+          color: color,
+          height: 1.3,
+        ),
       ),
     );
   }

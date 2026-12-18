@@ -19,5 +19,9 @@ final todayReviewProvider = FutureProvider<Review?>((ref) async {
   }
   return ref
       .watch(reviewRepositoryProvider)
-      .reviewFor(roomId: room.id, userId: userId, day: ref.watch(todayProvider));
+      .reviewFor(
+        roomId: room.id,
+        userId: userId,
+        day: ref.watch(todayProvider),
+      );
 });

@@ -41,9 +41,8 @@ class FormScreen extends StatelessWidget {
               const SizedBox(height: CairnSpace.sm),
               Text(
                 message,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyLarge?.copyWith(color: CairnColors.textMuted),
+                style: Theme.of(context).textTheme.bodyLarge
+                    ?.copyWith(color: CairnColors.textMuted),
               ),
               const SizedBox(height: CairnSpace.xl),
               ...children,

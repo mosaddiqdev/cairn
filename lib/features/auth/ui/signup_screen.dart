@@ -126,7 +126,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         ? PhosphorIconsRegular.eyeSlash
                         : PhosphorIconsRegular.eye,
                   ),
-                  onPressed: () => setState(() => _showPassword = !_showPassword),
+                  onPressed: () =>
+                      setState(() => _showPassword = !_showPassword),
                 ),
               ),
             ],

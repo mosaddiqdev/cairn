@@ -8,6 +8,7 @@ class FakeTaskRepository implements TaskRepository {
 
   final List<Task> tasks;
   final Map<String, TaskStatus> statuses = {};
+  bool markedPendingMissed = false;
   int _next = 100;
 
   @override
@@ -38,6 +39,20 @@ class FakeTaskRepository implements TaskRepository {
   @override
   Future<void> setStatus(String id, TaskStatus status) async {
     statuses[id] = status;
+  }
+
+  @override
+  Future<void> markPendingMissed({
+    required String roomId,
+    required String userId,
+    required DateTime day,
+  }) async {
+    markedPendingMissed = true;
+    for (var i = 0; i < tasks.length; i++) {
+      if (tasks[i].userId == userId && tasks[i].status == TaskStatus.pending) {
+        tasks[i] = tasks[i].copyWith(status: TaskStatus.missed);
+      }
+    }
   }
 
   @override

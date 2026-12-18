@@ -45,8 +45,8 @@ ignored; remove duplicates across images.
 
 ## Sign in with Google (designed, not started)
 
-Shown on Log in and Sign up in the canvas. It removes forgotten passwords, which
-matters because password reset is not built.
+Shown on Log in and Sign up in the canvas, but left out of the app until it works.
+It removes forgotten passwords, which matters because password reset is not built.
 
 Needs: a Google Cloud OAuth client for Android registered with the release
 keystore's SHA-1, the Google provider enabled in Supabase, and `google_sign_in`
@@ -55,9 +55,8 @@ button artwork, not the plain "G" from the mockup.
 
 ## Designed, not built
 
-- Welcome screen, and Log in and Sign up restyled to match the canvas
-- Settings with the invite code as the main block, a People list and Reminders
+- Password reset, and the "Forgot password?" link on Log in
+- Reminders section in Settings (with Phase 6, reminders)
 - Task detail with status, photo and delete
-- Review screen
 - History as a month heat map with the day's tasks and review below
-- Password reset
+- Friends' full task lists

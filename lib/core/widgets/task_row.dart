@@ -13,16 +13,19 @@ class TaskRow extends StatelessWidget {
     required this.status,
     this.onTap,
     this.onLongPress,
+    this.trailing,
   });
 
   final String title;
   final TaskStatus status;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
     final style = Theme.of(context).textTheme.bodyLarge;
+    final end = trailing;
     return InkWell(
       onTap: onTap,
       onLongPress: onLongPress,
@@ -40,6 +43,7 @@ class TaskRow extends StatelessWidget {
                     : style,
               ),
             ),
+            if (end != null) ...[const SizedBox(width: CairnSpace.sm), end],
           ],
         ),
       ),

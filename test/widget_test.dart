@@ -1,21 +1,56 @@
 import 'package:cairn/app.dart';
+import 'package:cairn/core/models/task_status.dart';
 import 'package:cairn/core/widgets/cairn_tab_bar.dart';
 import 'package:cairn/features/auth/data/app_user.dart';
 import 'package:cairn/features/auth/state/auth_providers.dart';
 import 'package:cairn/features/rooms/data/room.dart';
 import 'package:cairn/features/rooms/state/room_providers.dart';
+import 'package:cairn/features/tasks/data/task.dart';
+import 'package:cairn/features/tasks/state/task_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/fake_task_repository.dart';
+
 const _user = AppUser(id: 'u1', email: 'ana@example.com', displayName: 'Ana');
 const _room = Room(id: 'r1', name: 'Study group', inviteCode: 'AB12CD34');
 
-Widget _app({AppUser? user, Room? room}) {
+List<Task> _seed() => [
+  const Task(
+    id: 't1',
+    userId: 'u1',
+    title: 'Revise flashcards',
+    status: TaskStatus.pending,
+    position: 0,
+  ),
+  const Task(
+    id: 't2',
+    userId: 'u1',
+    title: 'Read chapter 4',
+    status: TaskStatus.done,
+    position: 1,
+  ),
+  const Task(
+    id: 't3',
+    userId: 'u2',
+    title: 'Calculus worksheet',
+    status: TaskStatus.pending,
+    position: 0,
+  ),
+];
+
+Widget _app({AppUser? user, Room? room, FakeTaskRepository? tasks}) {
   return ProviderScope(
     overrides: [
       authUserProvider.overrideWith((ref) => Stream.value(user)),
       currentRoomProvider.overrideWith((ref) async => room),
+      roomMembersProvider.overrideWith(
+        (ref) async => {'u1': 'Ana', 'u2': 'Ben'},
+      ),
+      taskRepositoryProvider.overrideWithValue(
+        tasks ?? FakeTaskRepository(_seed()),
+      ),
     ],
     child: const CairnApp(),
   );
@@ -29,22 +64,54 @@ Future<void> _openTab(WidgetTester tester, String label) async {
 }
 
 void main() {
-  testWidgets('signed in with a room: opens Today and switches tabs', (
-    tester,
-  ) async {
+  testWidgets('Today shows my tasks and a summary of my friend', (tester) async {
     await tester.pumpWidget(_app(user: _user, room: _room));
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('Your plan for the day will appear here.'),
-      findsOneWidget,
-    );
-    expect(find.text('Earlier days will appear here.'), findsNothing);
+    expect(find.text('Up next'), findsOneWidget);
+    expect(find.text('Revise flashcards'), findsOneWidget);
+    expect(find.text('Done'), findsOneWidget);
+    expect(find.text('Read chapter 4'), findsOneWidget);
+    expect(find.text('Ben'), findsWidgets);
+    expect(find.text('Next: Calculus worksheet'), findsOneWidget);
+  });
+
+  testWidgets('tapping a task marks it done', (tester) async {
+    final repository = FakeTaskRepository(_seed());
+    await tester.pumpWidget(_app(user: _user, room: _room, tasks: repository));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Revise flashcards'));
+    await tester.pumpAndSettle();
+
+    expect(repository.statuses['t1'], TaskStatus.done);
+    expect(find.text('Up next'), findsNothing);
+  });
+
+  testWidgets('adding a task puts it in Up next', (tester) async {
+    final repository = FakeTaskRepository(_seed());
+    await tester.pumpWidget(_app(user: _user, room: _room, tasks: repository));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('add-task')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Write the lab summary');
+    await tester.tap(find.widgetWithText(FilledButton, 'Add task'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Write the lab summary'), findsOneWidget);
+    expect(find.text('What will you do?'), findsNothing);
+    expect(repository.tasks.length, 4);
+  });
+
+  testWidgets('switches between tabs', (tester) async {
+    await tester.pumpWidget(_app(user: _user, room: _room));
+    await tester.pumpAndSettle();
 
     await _openTab(tester, 'History');
 
     expect(find.text('Earlier days will appear here.'), findsOneWidget);
-    expect(find.text('Your plan for the day will appear here.'), findsNothing);
+    expect(find.text('Revise flashcards'), findsNothing);
   });
 
   testWidgets('settings shows the account and the invite code', (tester) async {

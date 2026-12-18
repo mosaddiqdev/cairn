@@ -8,6 +8,7 @@ import '../../features/auth/ui/signup_screen.dart';
 import '../../features/rooms/state/room_providers.dart';
 import '../../features/rooms/ui/room_gate_screen.dart';
 import '../../features/settings/ui/settings_screen.dart';
+import '../../features/tasks/ui/today_screen.dart';
 import '../widgets/screen_placeholder.dart';
 import 'app_shell.dart';
 import 'splash_screen.dart';
@@ -51,10 +52,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/today',
-                builder: (context, state) => const ScreenPlaceholder(
-                  title: 'Today',
-                  message: 'Your plan for the day will appear here.',
-                ),
+                builder: (context, state) => const TodayScreen(),
               ),
             ],
           ),

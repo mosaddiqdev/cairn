@@ -17,3 +17,12 @@ final currentRoomProvider = FutureProvider<Room?>((ref) async {
   }
   return ref.watch(roomRepositoryProvider).currentRoom();
 });
+
+/// Who is in the room: display names by user id.
+final roomMembersProvider = FutureProvider<Map<String, String>>((ref) async {
+  final room = await ref.watch(currentRoomProvider.future);
+  if (room == null) {
+    return const <String, String>{};
+  }
+  return ref.watch(roomRepositoryProvider).memberNames();
+});

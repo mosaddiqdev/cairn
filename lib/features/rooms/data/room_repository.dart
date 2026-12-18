@@ -18,6 +18,16 @@ class RoomRepository {
     return row == null ? null : Room.fromMap(row);
   }
 
+  /// Display names of the people in the room, by user id. Row level security
+  /// only shows people who share a room with the signed-in person.
+  Future<Map<String, String>> memberNames() async {
+    final rows = await _client.from('profiles').select('id, display_name');
+    return {
+      for (final row in rows)
+        row['id'] as String: row['display_name'] as String,
+    };
+  }
+
   Future<void> createRoom(String name) async {
     await _client.rpc<dynamic>('create_room', params: {'room_name': name});
   }

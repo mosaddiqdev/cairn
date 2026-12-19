@@ -24,7 +24,8 @@ const _months = [
 ];
 
 /// A calendar date in local time, with the time of day removed.
-DateTime dateOnly(DateTime value) => DateTime(value.year, value.month, value.day);
+DateTime dateOnly(DateTime value) =>
+    DateTime(value.year, value.month, value.day);
 
 /// The `yyyy-MM-dd` text the database stores for a day.
 String dayKey(DateTime value) {
@@ -43,4 +44,5 @@ String dayAndMonth(DateTime value) => '${value.day} ${monthName(value)}';
 int daysInMonth(DateTime value) => DateTime(value.year, value.month + 1, 0).day;
 
 /// How many empty cells come before the 1st when weeks start on Monday.
-int leadingBlanks(DateTime value) => DateTime(value.year, value.month).weekday - 1;
+int leadingBlanks(DateTime value) =>
+    DateTime(value.year, value.month).weekday - 1;

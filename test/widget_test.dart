@@ -90,7 +90,9 @@ Future<void> _openTab(WidgetTester tester, String label) {
 }
 
 void main() {
-  testWidgets('Today shows my tasks and a summary of my friend', (tester) async {
+  testWidgets('Today shows my tasks and a summary of my friend', (
+    tester,
+  ) async {
     _phone(tester);
     await tester.pumpWidget(_app(user: _user, room: _room));
     await tester.pumpAndSettle();
@@ -163,15 +165,16 @@ void main() {
     final reviews = FakeReviewRepository(
       existing: const Review(mood: 3, note: 'Phone in another room.'),
     );
-    await tester.pumpWidget(
-      _app(user: _user, room: _room, reviews: reviews),
-    );
+    await tester.pumpWidget(_app(user: _user, room: _room, reviews: reviews));
     await tester.pumpAndSettle();
 
     await _openTab(tester, 'History');
 
     expect(find.text(monthNameNow()), findsOneWidget);
-    expect(find.text('You finished 1 of 2. Ben finished 0 of 1.'), findsOneWidget);
+    expect(
+      find.text('You finished 1 of 2. Ben finished 0 of 1.'),
+      findsOneWidget,
+    );
     expect(find.text('Phone in another room.'), findsOneWidget);
     expect(find.text('Okay'), findsOneWidget);
     expect(find.text('Your tasks'), findsOneWidget);
@@ -196,7 +199,9 @@ void main() {
     expect(find.text('Ben'), findsOneWidget);
   });
 
-  testWidgets('signed out: the welcome screen leads to sign up', (tester) async {
+  testWidgets('signed out: the welcome screen leads to sign up', (
+    tester,
+  ) async {
     _phone(tester);
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();

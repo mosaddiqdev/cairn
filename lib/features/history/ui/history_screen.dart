@@ -83,7 +83,9 @@ class HistoryScreen extends ConsumerWidget {
                   tooltip: 'Next month',
                   color: CairnColors.textMuted,
                   icon: const Icon(PhosphorIconsRegular.caretRight),
-                  onPressed: isCurrentMonth ? null : () => controller.shiftMonth(1),
+                  onPressed: isCurrentMonth
+                      ? null
+                      : () => controller.shiftMonth(1),
                 ),
               ],
             ),
@@ -341,7 +343,11 @@ class _DayDetails extends ConsumerWidget {
                     ),
                     child: Text(
                       moodLabels[mood - 1],
-                      style: CairnType.sans(12, weight: FontWeight.w500, height: 1.3),
+                      style: CairnType.sans(
+                        12,
+                        weight: FontWeight.w500,
+                        height: 1.3,
+                      ),
                     ),
                   ),
               ],

@@ -36,6 +36,13 @@ String dayKey(DateTime value) {
 
 String weekdayName(DateTime value) => _weekdays[value.weekday - 1];
 
+String monthName(DateTime value) => _months[value.month - 1];
+
 /// For example "16 December".
-String dayAndMonth(DateTime value) =>
-    '${value.day} ${_months[value.month - 1]}';
+String dayAndMonth(DateTime value) => '${value.day} ${monthName(value)}';
+
+int daysInMonth(DateTime value) => DateTime(value.year, value.month + 1, 0).day;
+
+/// How many empty cells come before the 1st when weeks start on Monday.
+int leadingBlanks(DateTime value) =>
+    DateTime(value.year, value.month).weekday - 1;

@@ -3,6 +3,7 @@ import 'package:cairn/core/models/task_status.dart';
 import 'package:cairn/core/widgets/cairn_tab_bar.dart';
 import 'package:cairn/features/auth/data/app_user.dart';
 import 'package:cairn/features/auth/state/auth_providers.dart';
+import 'package:cairn/features/review/data/review.dart';
 import 'package:cairn/features/review/state/review_providers.dart';
 import 'package:cairn/features/rooms/data/room.dart';
 import 'package:cairn/features/rooms/state/room_providers.dart';
@@ -159,15 +160,25 @@ void main() {
     expect(find.text('Edit your review'), findsOneWidget);
   });
 
-  testWidgets('switches between tabs', (tester) async {
+  testWidgets('History shows the month and the selected day', (tester) async {
     _phone(tester);
-    await tester.pumpWidget(_app(user: _user, room: _room));
+    final reviews = FakeReviewRepository(
+      existing: const Review(mood: 3, note: 'Phone in another room.'),
+    );
+    await tester.pumpWidget(_app(user: _user, room: _room, reviews: reviews));
     await tester.pumpAndSettle();
 
     await _openTab(tester, 'History');
 
-    expect(find.text('Earlier days will appear here.'), findsOneWidget);
-    expect(find.text('Revise flashcards'), findsNothing);
+    expect(find.text(monthNameNow()), findsOneWidget);
+    expect(
+      find.text('You finished 1 of 2. Ben finished 0 of 1.'),
+      findsOneWidget,
+    );
+    expect(find.text('Phone in another room.'), findsOneWidget);
+    expect(find.text('Okay'), findsOneWidget);
+    expect(find.text('Your tasks'), findsOneWidget);
+    expect(find.text('Revise flashcards'), findsOneWidget);
   });
 
   testWidgets('settings leads with the invite code and lists people', (
@@ -229,4 +240,22 @@ void main() {
     expect(find.text('Join room'), findsOneWidget);
     expect(find.byType(CairnTabBar), findsNothing);
   });
+}
+
+String monthNameNow() {
+  const months = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
+  return months[DateTime.now().month - 1];
 }

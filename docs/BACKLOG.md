@@ -58,5 +58,4 @@ button artwork, not the plain "G" from the mockup.
 - Password reset, and the "Forgot password?" link on Log in
 - Reminders section in Settings (with Phase 6, reminders)
 - Task detail with status, photo and delete
-- History as a month heat map with the day's tasks and review below
-- Friends' full task lists
+- Friends' full task lists, and their reviews on History

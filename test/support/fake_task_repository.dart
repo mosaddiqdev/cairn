@@ -1,4 +1,5 @@
 import 'package:cairn/core/models/task_status.dart';
+import 'package:cairn/features/tasks/data/day_tally.dart';
 import 'package:cairn/features/tasks/data/task.dart';
 import 'package:cairn/features/tasks/data/task_repository.dart';
 
@@ -16,6 +17,21 @@ class FakeTaskRepository implements TaskRepository {
     required String roomId,
     required DateTime day,
   }) async => List.of(tasks);
+
+  /// Pretends every task belongs to today, so the calendar has one shaded day.
+  @override
+  Future<Map<int, DayTally>> monthTally({
+    required String roomId,
+    required String userId,
+    required DateTime month,
+  }) async {
+    final mine = tasks.where((task) => task.userId == userId).toList();
+    if (mine.isEmpty) {
+      return {};
+    }
+    final done = mine.where((task) => task.status == TaskStatus.done).length;
+    return {DateTime.now().day: DayTally(total: mine.length, done: done)};
+  }
 
   @override
   Future<Task> add({

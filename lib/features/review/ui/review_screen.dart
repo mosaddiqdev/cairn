@@ -20,6 +20,7 @@ import '../../rooms/state/room_providers.dart';
 import '../../tasks/data/task.dart';
 import '../../tasks/state/task_providers.dart';
 import '../../tasks/ui/status_sheet.dart';
+import '../data/review.dart';
 import '../state/review_providers.dart';
 
 /// End of day: mark what happened to the unfinished tasks, pick a mood, write a note.
@@ -31,8 +32,6 @@ class ReviewScreen extends ConsumerStatefulWidget {
 }
 
 class _ReviewScreenState extends ConsumerState<ReviewScreen> {
-  static const _moods = ['Rough', 'Meh', 'Okay', 'Good', 'Great'];
-
   final _note = TextEditingController();
   int? _mood;
   bool _prefilled = false;
@@ -229,10 +228,10 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
                     Row(
                       spacing: 6,
                       children: [
-                        for (var i = 0; i < _moods.length; i++)
+                        for (var i = 0; i < moodLabels.length; i++)
                           Expanded(
                             child: _MoodButton(
-                              label: _moods[i],
+                              label: moodLabels[i],
                               selected: _mood == i + 1,
                               onTap: () => setState(
                                 () => _mood = _mood == i + 1 ? null : i + 1,

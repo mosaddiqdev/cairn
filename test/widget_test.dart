@@ -66,24 +66,30 @@ Widget _app({
   );
 }
 
-/// A phone-sized screen, so nothing is below the fold.
+/// A phone-sized screen. Tests use a plain font that is wider than the real one,
+/// so scroll to a control with [_tap] instead of assuming it is on screen.
 void _phone(WidgetTester tester) {
   tester.view.physicalSize = const Size(390, 844);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
 }
 
-Future<void> _openTab(WidgetTester tester, String label) async {
-  await tester.tap(
-    find.descendant(of: find.byType(CairnTabBar), matching: find.text(label)),
-  );
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
   await tester.pumpAndSettle();
 }
 
-void main() {
-  testWidgets('Today shows my tasks and a summary of my friend', (
+Future<void> _openTab(WidgetTester tester, String label) {
+  return _tap(
     tester,
-  ) async {
+    find.descendant(of: find.byType(CairnTabBar), matching: find.text(label)),
+  );
+}
+
+void main() {
+  testWidgets('Today shows my tasks and a summary of my friend', (tester) async {
     _phone(tester);
     await tester.pumpWidget(_app(user: _user, room: _room));
     await tester.pumpAndSettle();
@@ -102,8 +108,7 @@ void main() {
     await tester.pumpWidget(_app(user: _user, room: _room, tasks: repository));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Revise flashcards'));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.text('Revise flashcards'));
 
     expect(repository.statuses['t1'], TaskStatus.done);
     expect(find.text('Up next'), findsNothing);
@@ -115,11 +120,9 @@ void main() {
     await tester.pumpWidget(_app(user: _user, room: _room, tasks: repository));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const Key('add-task')));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const Key('add-task')));
     await tester.enterText(find.byType(TextField), 'Write the lab summary');
-    await tester.tap(find.widgetWithText(FilledButton, 'Add task'));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.widgetWithText(FilledButton, 'Add task'));
 
     expect(find.text('Write the lab summary'), findsOneWidget);
     expect(find.text('What will you do?'), findsNothing);
@@ -137,17 +140,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Review your day'));
-    await tester.tap(find.text('Review your day'));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.text('Review your day'));
 
     expect(find.text('You finished 1 of 2 tasks.'), findsOneWidget);
     expect(find.text('Not finished'), findsOneWidget);
 
-    await tester.tap(find.text('Good'));
+    await _tap(tester, find.text('Good'));
     await tester.enterText(find.byType(TextField), 'Too many tabs open.');
-    await tester.tap(find.widgetWithText(FilledButton, 'Save review'));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.widgetWithText(FilledButton, 'Save review'));
 
     expect(reviews.saves, 1);
     expect(reviews.savedMood, 4);
@@ -186,9 +186,7 @@ void main() {
     expect(find.text('Ben'), findsOneWidget);
   });
 
-  testWidgets('signed out: the welcome screen leads to sign up', (
-    tester,
-  ) async {
+  testWidgets('signed out: the welcome screen leads to sign up', (tester) async {
     _phone(tester);
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
@@ -197,8 +195,7 @@ void main() {
     expect(find.text('I already have an account'), findsOneWidget);
     expect(find.byType(CairnTabBar), findsNothing);
 
-    await tester.tap(find.text('Get started'));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.text('Get started'));
 
     expect(
       find.text('Your name is what your friends will see.'),
@@ -211,8 +208,7 @@ void main() {
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('I already have an account'));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.text('I already have an account'));
 
     expect(find.text('Welcome back.'), findsOneWidget);
     expect(find.text('New here? Create an account'), findsOneWidget);

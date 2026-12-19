@@ -35,8 +35,9 @@ class WelcomeScreen extends StatelessWidget {
                     const SizedBox(height: CairnSpace.sm),
                     Text(
                       'Plan your day with your friends, and see how everyone is getting on.',
-                      style: Theme.of(context).textTheme.bodyLarge
-                          ?.copyWith(color: CairnColors.textMuted),
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        color: CairnColors.textMuted,
+                      ),
                     ),
                     const SizedBox(height: CairnSpace.xl),
                     const _Step(when: 'Morning', what: 'Plan your tasks'),
@@ -76,8 +77,8 @@ class _Step extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    return SizedBox(
-      height: 48,
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
       child: Row(
         children: [
           SizedBox(
@@ -90,7 +91,7 @@ class _Step extends StatelessWidget {
               ),
             ),
           ),
-          Text(what, style: textTheme.bodyLarge),
+          Expanded(child: Text(what, style: textTheme.bodyLarge)),
         ],
       ),
     );

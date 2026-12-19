@@ -2,6 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/models/task_status.dart';
 import '../../../core/utils/day.dart';
+import 'day_tally.dart';
 import 'task.dart';
 
 class TaskRepository {
@@ -25,6 +26,36 @@ class TaskRepository {
         .order('position')
         .order('created_at');
     return [for (final row in rows) Task.fromMap(row)];
+  }
+
+  /// One person's planned and finished counts for each day of a month, keyed by
+  /// the day of the month. Days with no tasks are missing.
+  Future<Map<int, DayTally>> monthTally({
+    required String roomId,
+    required String userId,
+    required DateTime month,
+  }) async {
+    final first = DateTime(month.year, month.month);
+    final last = DateTime(month.year, month.month + 1, 0);
+    final rows = await _client
+        .from('tasks')
+        .select('day, status')
+        .eq('room_id', roomId)
+        .eq('user_id', userId)
+        .gte('day', dayKey(first))
+        .lte('day', dayKey(last));
+
+    final tally = <int, DayTally>{};
+    for (final row in rows) {
+      final day = int.parse((row['day'] as String).substring(8, 10));
+      final isDone = row['status'] == TaskStatus.done.name;
+      final current = tally[day] ?? const DayTally(total: 0, done: 0);
+      tally[day] = DayTally(
+        total: current.total + 1,
+        done: current.done + (isDone ? 1 : 0),
+      );
+    }
+    return tally;
   }
 
   Future<Task> add({

@@ -6,12 +6,12 @@ import '../../features/auth/state/auth_providers.dart';
 import '../../features/auth/ui/login_screen.dart';
 import '../../features/auth/ui/signup_screen.dart';
 import '../../features/auth/ui/welcome_screen.dart';
+import '../../features/history/ui/history_screen.dart';
 import '../../features/review/ui/review_screen.dart';
 import '../../features/rooms/state/room_providers.dart';
 import '../../features/rooms/ui/room_gate_screen.dart';
 import '../../features/settings/ui/settings_screen.dart';
 import '../../features/tasks/ui/today_screen.dart';
-import '../widgets/screen_placeholder.dart';
 import 'app_shell.dart';
 import 'splash_screen.dart';
 import 'tab_pages.dart';
@@ -70,10 +70,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/history',
-                builder: (context, state) => const ScreenPlaceholder(
-                  title: 'History',
-                  message: 'Earlier days will appear here.',
-                ),
+                builder: (context, state) => const HistoryScreen(),
               ),
             ],
           ),

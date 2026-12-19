@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/auth/state/auth_providers.dart';
 import '../../features/auth/ui/login_screen.dart';
 import '../../features/auth/ui/signup_screen.dart';
+import '../../features/auth/ui/welcome_screen.dart';
+import '../../features/review/ui/review_screen.dart';
 import '../../features/rooms/state/room_providers.dart';
 import '../../features/rooms/ui/room_gate_screen.dart';
 import '../../features/settings/ui/settings_screen.dart';
@@ -30,6 +32,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/splash',
         builder: (context, state) => const SplashScreen(),
       ),
+      GoRoute(
+        path: '/welcome',
+        builder: (context, state) => const WelcomeScreen(),
+      ),
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(
         path: '/signup',
@@ -38,6 +44,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/room',
         builder: (context, state) => const RoomGateScreen(),
+      ),
+      GoRoute(
+        path: '/review',
+        builder: (context, state) => const ReviewScreen(),
       ),
       StatefulShellRoute(
         builder: (context, state, navigationShell) =>
@@ -83,15 +93,16 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-/// Decides where a person belongs: signed out people go to log in, people
-/// without a room go to the room screen, everyone else goes into the app.
+/// Decides where a person belongs: signed out people see the welcome screen,
+/// people without a room go to the room screen, everyone else goes into the app.
 String? _redirect(Ref ref, String location) {
   final user = ref.read(authUserProvider);
   if (user.isLoading) {
     return location == '/splash' ? null : '/splash';
   }
   if (user.value == null) {
-    return location == '/login' || location == '/signup' ? null : '/login';
+    const signedOutPaths = {'/welcome', '/login', '/signup'};
+    return signedOutPaths.contains(location) ? null : '/welcome';
   }
 
   final room = ref.read(currentRoomProvider);
@@ -102,6 +113,6 @@ String? _redirect(Ref ref, String location) {
     return location == '/room' ? null : '/room';
   }
 
-  const entryPaths = {'/splash', '/login', '/signup', '/room'};
+  const entryPaths = {'/splash', '/welcome', '/login', '/signup', '/room'};
   return entryPaths.contains(location) ? '/today' : null;
 }

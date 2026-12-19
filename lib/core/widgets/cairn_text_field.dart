@@ -11,8 +11,11 @@ class CairnTextField extends StatelessWidget {
     this.controller,
     this.hint,
     this.errorText,
+    this.suffix,
     this.obscureText = false,
     this.autofocus = false,
+    this.minLines,
+    this.maxLines = 1,
     this.keyboardType,
     this.textInputAction,
     this.textCapitalization = TextCapitalization.none,
@@ -26,8 +29,11 @@ class CairnTextField extends StatelessWidget {
   final TextEditingController? controller;
   final String? hint;
   final String? errorText;
+  final Widget? suffix;
   final bool obscureText;
   final bool autofocus;
+  final int? minLines;
+  final int? maxLines;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final TextCapitalization textCapitalization;
@@ -48,6 +54,8 @@ class CairnTextField extends StatelessWidget {
           controller: controller,
           obscureText: obscureText,
           autofocus: autofocus,
+          minLines: minLines,
+          maxLines: maxLines,
           keyboardType: keyboardType,
           textInputAction: textInputAction,
           textCapitalization: textCapitalization,
@@ -55,7 +63,11 @@ class CairnTextField extends StatelessWidget {
           inputFormatters: inputFormatters,
           onChanged: onChanged,
           onSubmitted: onSubmitted,
-          decoration: InputDecoration(hintText: hint, errorText: errorText),
+          decoration: InputDecoration(
+            hintText: hint,
+            errorText: errorText,
+            suffixIcon: suffix,
+          ),
         ),
       ],
     );

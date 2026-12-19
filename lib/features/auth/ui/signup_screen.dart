@@ -1,9 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../../../core/theme/cairn_colors.dart';
 import '../../../core/theme/cairn_tokens.dart';
 import '../../../core/widgets/cairn_button.dart';
+import '../../../core/widgets/cairn_mark.dart';
 import '../../../core/widgets/cairn_text_field.dart';
 import '../../../core/widgets/form_error.dart';
 import '../../../core/widgets/form_screen.dart';
@@ -21,6 +24,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   final _name = TextEditingController();
   final _email = TextEditingController();
   final _password = TextEditingController();
+  bool _showPassword = false;
   bool _loading = false;
   String? _error;
 
@@ -82,6 +86,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   @override
   Widget build(BuildContext context) {
     return FormScreen(
+      leading: const CairnMark(),
       title: 'Create your account',
       message: 'Your name is what your friends will see.',
       children: [
@@ -109,15 +114,26 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 label: 'Password',
                 hint: 'At least 8 characters',
                 controller: _password,
-                obscureText: true,
+                obscureText: !_showPassword,
                 textInputAction: TextInputAction.done,
                 autofillHints: const [AutofillHints.newPassword],
                 onSubmitted: (_) => _submit(),
+                suffix: IconButton(
+                  tooltip: _showPassword ? 'Hide password' : 'Show password',
+                  color: CairnColors.textMuted,
+                  icon: Icon(
+                    _showPassword
+                        ? PhosphorIconsRegular.eyeSlash
+                        : PhosphorIconsRegular.eye,
+                  ),
+                  onPressed: () =>
+                      setState(() => _showPassword = !_showPassword),
+                ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: CairnSpace.lg),
+        const SizedBox(height: CairnSpace.xl),
         FormError(_error),
         CairnButton(
           label: 'Create account',

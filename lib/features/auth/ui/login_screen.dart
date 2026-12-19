@@ -1,9 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../../../core/theme/cairn_colors.dart';
 import '../../../core/theme/cairn_tokens.dart';
 import '../../../core/widgets/cairn_button.dart';
+import '../../../core/widgets/cairn_mark.dart';
 import '../../../core/widgets/cairn_text_field.dart';
 import '../../../core/widgets/form_error.dart';
 import '../../../core/widgets/form_screen.dart';
@@ -20,6 +23,7 @@ class LoginScreen extends ConsumerStatefulWidget {
 class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
+  bool _showPassword = false;
   bool _loading = false;
   String? _error;
 
@@ -62,8 +66,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return FormScreen(
+      leading: const CairnMark(),
       title: 'Log in',
-      message: 'Use the email and password you signed up with.',
+      message: 'Welcome back.',
       children: [
         AutofillGroup(
           child: Column(
@@ -80,20 +85,31 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               CairnTextField(
                 label: 'Password',
                 controller: _password,
-                obscureText: true,
+                obscureText: !_showPassword,
                 textInputAction: TextInputAction.done,
                 autofillHints: const [AutofillHints.password],
                 onSubmitted: (_) => _submit(),
+                suffix: IconButton(
+                  tooltip: _showPassword ? 'Hide password' : 'Show password',
+                  color: CairnColors.textMuted,
+                  icon: Icon(
+                    _showPassword
+                        ? PhosphorIconsRegular.eyeSlash
+                        : PhosphorIconsRegular.eye,
+                  ),
+                  onPressed: () =>
+                      setState(() => _showPassword = !_showPassword),
+                ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: CairnSpace.lg),
+        const SizedBox(height: CairnSpace.xl),
         FormError(_error),
         CairnButton(label: 'Log in', loading: _loading, onPressed: _submit),
         const SizedBox(height: CairnSpace.sm),
         CairnButton(
-          label: 'Create an account',
+          label: 'New here? Create an account',
           variant: CairnButtonVariant.ghost,
           onPressed: _loading ? null : () => context.go('/signup'),
         ),

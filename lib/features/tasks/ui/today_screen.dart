@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
@@ -6,11 +7,13 @@ import '../../../core/models/task_status.dart';
 import '../../../core/theme/cairn_colors.dart';
 import '../../../core/theme/cairn_tokens.dart';
 import '../../../core/utils/day.dart';
+import '../../../core/widgets/avatar.dart';
 import '../../../core/widgets/cairn_button.dart';
 import '../../../core/widgets/cairn_stack.dart';
 import '../../../core/widgets/form_error.dart';
 import '../../../core/widgets/screen_title.dart';
 import '../../../core/widgets/task_row.dart';
+import '../../review/state/review_providers.dart';
 import '../data/task.dart';
 import '../state/task_providers.dart';
 import '../state/today_view.dart';
@@ -94,6 +97,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
     final today = ref.watch(todayProvider);
     final tasks = ref.watch(todayTasksProvider);
     final view = ref.watch(todayViewProvider);
+    final reviewed = ref.watch(todayReviewProvider).value != null;
 
     if (view == null) {
       return SafeArea(
@@ -225,6 +229,18 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
                 itemBuilder: (context, index) =>
                     _FriendRow(view.friends[index]),
               ),
+              if (view.total > 0)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: CairnSpace.xl),
+                    child: CairnButton(
+                      label: reviewed ? 'Edit your review' : 'Review your day',
+                      variant: CairnButtonVariant.secondary,
+                      icon: PhosphorIconsRegular.notePencil,
+                      onPressed: () => context.push('/review'),
+                    ),
+                  ),
+                ),
               const SliverToBoxAdapter(child: SizedBox(height: CairnSpace.xl)),
             ],
           ),
@@ -382,29 +398,12 @@ class _FriendRow extends StatelessWidget {
         : next == null
         ? 'All done'
         : 'Next: ${next.title}';
-    final initial = friend.name.isEmpty
-        ? '?'
-        : friend.name.substring(0, 1).toUpperCase();
 
     return Padding(
       padding: const EdgeInsets.only(top: CairnSpace.lg),
       child: Row(
         children: [
-          Container(
-            width: 36,
-            height: 36,
-            alignment: Alignment.center,
-            decoration: const BoxDecoration(
-              color: CairnColors.overlay,
-              shape: BoxShape.circle,
-            ),
-            child: Text(
-              initial,
-              style: textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
+          Avatar(friend.name),
           const SizedBox(width: CairnSpace.md + 2),
           Expanded(
             child: Column(

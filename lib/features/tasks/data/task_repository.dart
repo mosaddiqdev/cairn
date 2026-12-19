@@ -52,6 +52,21 @@ class TaskRepository {
     await _client.from('tasks').update({'status': status.name}).eq('id', id);
   }
 
+  /// Used when a review is saved: anything still unmarked becomes missed.
+  Future<void> markPendingMissed({
+    required String roomId,
+    required String userId,
+    required DateTime day,
+  }) async {
+    await _client
+        .from('tasks')
+        .update({'status': TaskStatus.missed.name})
+        .eq('room_id', roomId)
+        .eq('user_id', userId)
+        .eq('day', dayKey(day))
+        .eq('status', TaskStatus.pending.name);
+  }
+
   Future<void> delete(String id) async {
     await _client.from('tasks').delete().eq('id', id);
   }

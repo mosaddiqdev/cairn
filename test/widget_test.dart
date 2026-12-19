@@ -89,7 +89,9 @@ Future<void> _openTab(WidgetTester tester, String label) {
 }
 
 void main() {
-  testWidgets('Today shows my tasks and a summary of my friend', (tester) async {
+  testWidgets('Today shows my tasks and a summary of my friend', (
+    tester,
+  ) async {
     _phone(tester);
     await tester.pumpWidget(_app(user: _user, room: _room));
     await tester.pumpAndSettle();
@@ -186,7 +188,9 @@ void main() {
     expect(find.text('Ben'), findsOneWidget);
   });
 
-  testWidgets('signed out: the welcome screen leads to sign up', (tester) async {
+  testWidgets('signed out: the welcome screen leads to sign up', (
+    tester,
+  ) async {
     _phone(tester);
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();

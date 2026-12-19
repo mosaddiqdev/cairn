@@ -35,9 +35,8 @@ class WelcomeScreen extends StatelessWidget {
                     const SizedBox(height: CairnSpace.sm),
                     Text(
                       'Plan your day with your friends, and see how everyone is getting on.',
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: CairnColors.textMuted,
-                      ),
+                      style: Theme.of(context).textTheme.bodyLarge
+                          ?.copyWith(color: CairnColors.textMuted),
                     ),
                     const SizedBox(height: CairnSpace.xl),
                     const _Step(when: 'Morning', what: 'Plan your tasks'),
